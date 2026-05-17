@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tacos con Amore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:     #c0392b;
+      --red-dk:  #96281b;
+      --cream:   #fdf6ec;
+      --warm:    #f5e6cc;
+      --gold:    #d4a017;
+      --dark:    #1a0a00;
+      --text:    #2c1600;
+      --muted:   #7a5c42;
+      --border:  rgba(44,22,0,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 58px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--red);
+      color: #fff !important;
+      padding: 7px 18px;
+      border-radius: 50px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--red-dk) !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 2rem 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(192,57,43,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 8vw, 78px);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 0.3em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin: 0 auto 2.25rem;
+      font-weight: 300;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 13px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--red-dk); transform: translateY(-1px); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.7); transform: translateY(-1px); }
+
+    /* ── DIVIDER ── */
+    .chili-divider {
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 0.65rem;
+      font-size: 13px;
+      letter-spacing: 2px;
+      font-weight: 400;
+    }
+    .chili-divider span { opacity: 0.7; }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding: 4rem 2.5rem; max-width: 1080px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .section-lead {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── MENU ── */
+    #menu { background: var(--cream); }
+    .menu-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      padding: 7px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .tab.active, .tab:hover {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .menu-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(44,22,0,0.1);
+    }
+    .menu-card[data-cat="veggie"] { display: none; }
+    .menu-card[data-cat="fish"] { display: none; }
+    .menu-thumb {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+    }
+    .t-meat { background: #fde9e7; }
+    .t-veggie { background: #e8f5e9; }
+    .t-fish { background: #e3f2fd; }
+    .t-special { background: #fff8e1; }
+    .menu-body { padding: 14px 16px 16px; }
+    .menu-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .menu-body p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--red);
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 50px;
+      letter-spacing: 0.5px;
+    }
+    .tag-v { background: #e8f5e9; color: #2e7d32; }
+    .tag-s { background: #fde9e7; color: #c0392b; }
+    .tag-new { background: #fff3e0; color: #e65100; }
+
+    /* ── STORY ── */
+    #story { background: var(--warm); }
+    #story .inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 4rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .story-img-frame {
+      background: var(--dark);
+      border-radius: 20px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-img-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 110%, rgba(192,57,43,0.5) 0%, transparent 70%);
+    }
+    .story-text .section-title { margin-bottom: 1rem; }
+    .story-text p {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 1.5rem;
+    }
+    .value-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+    .value-icon { font-size: 20px; margin-bottom: 4px; }
+    .value-item h4 { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    .value-item p { font-size: 12px; color: var(--muted); margin: 0; }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      background: var(--dark);
+      color: #fff;
+    }
+    .info-strip .inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .info-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .info-block p, .info-block address {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.6);
+      font-style: normal;
+      line-height: 1.9;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.6);
+    }
+    .hours-row span:last-child { color: rgba(255,255,255,0.9); }
+    .hours-row.closed span:last-child { color: rgba(255,255,255,0.35); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f0500;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    footer p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+    footer .f-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links li:not(:last-child) { display: none; }
+      .section { padding: 3rem 1.25rem; }
+      #story .inner { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.25rem; }
+      .story-img-frame { height: 200px; }
+      .info-strip .inner { grid-template-columns: 1fr; padding: 3rem 1.25rem; }
+      footer { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Tacos con Amore</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#find-us">Find us</a></li>
+      <li><a href="#find-us" class="nav-cta">Visit us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-eyebrow">Handcrafted tacos · Est. 2024 · London</span>
+    <h1>Tacos<br><em>con Amore</em></h1>
+    <p class="hero-sub">Every taco is a love letter — made with slow-cooked fillings, handmade corn tortillas, and house salsas.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Explore the menu</a>
+      <a href="#story" class="btn-outline">Our story</a>
+    </div>
+  </section>
+
+  <div class="chili-divider">
+    <span>🌶&nbsp;&nbsp;Made with love &amp; a little heat&nbsp;&nbsp;🌶</span>
+  </div>
+
+  <!-- MENU -->
+  <div id="menu">
+    <div class="section">
+      <p class="section-eyebrow">What we make</p>
+      <h2 class="section-title">The menu</h2>
+      <p class="section-lead">Handmade corn tortillas topped with the good stuff. All tacos served with lime &amp; house salsa.</p>
+
+      <div class="menu-tabs">
+        <button class="tab active" onclick="filterMenu('all', this)">All tacos</button>
+        <button class="tab" onclick="filterMenu('meat', this)">Meat</button>
+        <button class="tab" onclick="filterMenu('fish', this)">Fish &amp; seafood</button>
+        <button class="tab" onclick="filterMenu('veggie', this)">Veggie</button>
+        <button class="tab" onclick="filterMenu('special', this)">Specials</button>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="menu-card" data-cat="meat">
+          <div class="menu-thumb t-meat">🥩</div>
+          <div class="menu-body">
+            <h3>Carne asada</h3>
+            <p>Grilled skirt steak, pico de gallo, fresh guacamole, crumbled cotija cheese</p>
+            <div class="menu-footer">
+              <span class="price">£8.50</span>
+              <span class="tag tag-s">🌶 Spicy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="meat">
+          <div class="menu-thumb t-meat">🍗</div>
+          <div class="menu-body">
+            <h3>Pollo al pastor</h3>
+            <p>Achiote-marinated chicken, charred pineapple salsa, pickled red onion, coriander</p>
+            <div class="menu-footer">
+              <span class="price">£7.50</span>
+              <span class="tag tag-s">🌶 Mild</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="meat">
+          <div class="menu-thumb t-special">🫙</div>
+          <div class="menu-body">
+            <h3>Birria quesataco</h3>
+            <p>12-hour braised beef, Oaxacan cheese, consommé dipping broth, pickled jalapeños</p>
+            <div class="menu-footer">
+              <span class="price">£10.00</span>
+              <span class="tag tag-new">⭐ Fan fave</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="meat">
+          <div class="menu-thumb t-meat">🐷</div>
+          <div class="menu-body">
+            <h3>Carnitas</h3>
+            <p>Slow-roasted pork shoulder, roasted tomatillo salsa, lime crema, radish</p>
+            <div class="menu-footer">
+              <span class="price">£8.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="fish">
+          <div class="menu-thumb t-fish">🦐</div>
+          <div class="menu-body">
+            <h3>Gambas a la plancha</h3>
+            <p>Griddled king prawns, chipotle crema, mango-habanero salsa, fresh coriander</p>
+            <div class="menu-footer">
+              <span class="price">£9.50</span>
+              <span class="tag tag-s">🌶 Hot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="fish">
+          <div class="menu-thumb t-fish">🐟</div>
+          <div class="menu-body">
+            <h3>Baja fish</h3>
+            <p>Beer-battered cod, shredded cabbage slaw, jalapeño aioli, pickled cucumber</p>
+            <div class="menu-footer">
+              <span class="price">£8.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="veggie">
+          <div class="menu-thumb t-veggie">🌿</div>
+          <div class="menu-body">
+            <h3>Hongos &amp; nopal</h3>
+            <p>Sautéed wild mushrooms, cactus, black beans, salsa verde, toasted pepitas</p>
+            <div class="menu-footer">
+              <span class="price">£7.00</span>
+              <span class="tag tag-v">🌱 Vegan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="veggie">
+          <div class="menu-thumb t-veggie">🌽</div>
+          <div class="menu-body">
+            <h3>Elote asado</h3>
+            <p>Charred sweetcorn, chipotle mayo, cotija, lime zest, smoked paprika</p>
+            <div class="menu-footer">
+              <span class="price">£6.50</span>
+              <span class="tag tag-v">🌱 Veggie</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="special">
+          <div class="menu-thumb t-special">🦆</div>
+          <div class="menu-body">
+            <h3>Duck mole negro</h3>
+            <p>Slow-cooked duck leg, rich mole negro, pickled chilli, sesame seeds</p>
+            <div class="menu-footer">
+              <span class="price">£12.00</span>
+              <span class="tag tag-new">✨ Special</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-cat="special">
+          <div class="menu-thumb t-special">🧀</div>
+          <div class="menu-body">
+            <h3>Rajas con crema</h3>
+            <p>Roasted poblano strips, sweet corn, Mexican crema, Manchego, epazote</p>
+            <div class="menu-footer">
+              <span class="price">£8.50</span>
+              <span class="tag tag-new">✨ Special</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="inner">
+      <div class="story-img-frame">🌮</div>
+      <div class="story-text">
+        <p class="section-eyebrow">Our story</p>
+        <h2 class="section-title">Made with<br><em style="font-family:'Playfair Display',serif; font-style:italic;">amore</em></h2>
+        <p>It started with a trip to Mexico City and a taco that changed everything. Back in London, we couldn't stop thinking about those flavours — so we decided to bring them home.</p>
+        <p>Every tortilla is pressed by hand. Every salsa is made fresh that morning. We work with British farmers and independent importers to source ingredients that do the cooking justice.</p>
+        <div class="values">
+          <div class="value-item">
+            <div class="value-icon">🫶</div>
+            <h4>Made fresh daily</h4>
+            <p>No shortcuts, no shortcuts, no compromises</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🌽</div>
+            <h4>Handmade tortillas</h4>
+            <p>Pressed every morning from masa harina</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🌶</div>
+            <h4>House salsas</h4>
+            <p>Six salsas — mild to bring-a-tissue</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🌿</div>
+            <h4>Sourced with care</h4>
+            <p>British farms &amp; trusted importers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <section id="find-us" class="info-strip">
+    <div class="inner">
+
+      <div class="info-block">
+        <h3>Opening hours</h3>
+        <div class="hours-row closed"><span>Monday</span><span>Closed</span></div>
+        <div class="hours-row closed"><span>Tuesday</span><span>Closed</span></div>
+        <div class="hours-row"><span>Wednesday</span><span>12pm – 9pm</span></div>
+        <div class="hours-row"><span>Thursday</span><span>12pm – 9pm</span></div>
+        <div class="hours-row"><span>Friday</span><span>12pm – 11pm</span></div>
+        <div class="hours-row"><span>Saturday</span><span>12pm – 11pm</span></div>
+        <div class="hours-row"><span>Sunday</span><span>12pm – 8pm</span></div>
+      </div>
+
+      <div class="info-block">
+        <h3>Find us</h3>
+        <address>
+          42 Maltby Street<br>
+          Bermondsey<br>
+          London SE1 3PA<br><br>
+          Nearest tube:<br>
+          London Bridge (10 min walk)<br>
+          Bermondsey (5 min walk)
+        </address>
+      </div>
+
+      <div class="info-block">
+        <h3>Get in touch</h3>
+        <p>
+          hello@tacosconamore.co.uk<br>
+          @tacosconamore<br><br>
+          We don't take reservations —<br>
+          walk-ins only.<br><br>
+          Private events &amp; catering:<br>
+          events@tacosconamore.co.uk
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="f-logo">Tacos con Amore</span>
+    <p>© 2024 Tacos con Amore Ltd · London · Made with 🌶 &amp; ❤️</p>
+  </footer>
+
+  <script>
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
